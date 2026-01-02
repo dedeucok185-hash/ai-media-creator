@@ -1,14 +1,21 @@
 flowchart TD
-  Start[Landing Page]
-  SignUpPage[Sign Up Page]
-  SignInPage[Sign In Page]
-  AuthAPI[Authentication API Endpoint]
-  DashboardPage[Dashboard Page]
-  Start -->|Select Sign Up| SignUpPage
-  Start -->|Select Sign In| SignInPage
-  SignUpPage -->|Submit Credentials| AuthAPI
-  SignInPage -->|Submit Credentials| AuthAPI
-  AuthAPI -->|Success| DashboardPage
-  AuthAPI -->|Error| SignUpPage
-  AuthAPI -->|Error| SignInPage
-  DashboardPage -->|Click Logout| Start
+  A[User opens app] --> B[App Router]
+  B --> C[Check session]
+  C --> D{Session exists}
+  D -- Yes --> E[Render Dashboard layout]
+  D -- No --> F[Render Auth layout]
+  F --> G[User selects Sign In]
+  F --> H[User selects Sign Up]
+  G --> I[Submit Sign In form]
+  H --> J[Submit Sign Up form]
+  I --> K[Invoke authClient signIn]
+  J --> L[Invoke authClient signUp]
+  K --> M[/api auth route]
+  L --> M
+  M --> N[better auth server handler]
+  N --> O[Drizzle ORM -> PostgreSQL]
+  O --> P{Auth success}
+  P -- Yes --> E
+  P -- No --> Q[Display Auth error]
+  E --> R[Fetch Dashboard data]
+  R --> O

@@ -34,6 +34,14 @@ yarn-error.log*
 .env*
 !.env.example
 
+# AI API keys and secrets
+*.key
+api-keys.json
+secrets/
+
+# temporary files for AI generation
+/tmp/outputs/
+
 # vercel
 .vercel
 

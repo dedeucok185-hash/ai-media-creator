@@ -44,6 +44,27 @@ export default function Home() {
         </p>
         
         <HeroAuthButtons />
+
+        {/* AI Creator CTA */}
+        <div className="max-w-2xl mx-auto mb-8">
+          <Card className="p-6 bg-gradient-to-r from-purple-500/10 to-pink-500/10 border-purple-200 dark:border-purple-700">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <h3 className="font-bold text-xl mb-2 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                  AI Media Creator
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  Buat gambar dan video menakjubkan dengan kekuatan AI. Gratis dan mudah digunakan!
+                </p>
+              </div>
+              <Button asChild size="lg" className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                <a href="/ai-creator">
+                  Coba Sekarang
+                </a>
+              </Button>
+            </div>
+          </Card>
+        </div>
       </div>
 
       <main className="container mx-auto px-4 sm:px-6 pb-12 sm:pb-8 max-w-5xl">
